@@ -1,0 +1,11 @@
+QBasic feature test
+FNSquare(7) = 49 
+Widget         4     2.50
+Gadget        10    12.75
+Doohickey      1   999.99
+Grand total:    $137.50
+Read back: Widget 4 
+Read back: Gadget 10 
+Read back: Doohickey 1 
+Error 53 trapped
+Count = 3 

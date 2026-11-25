@@ -1,0 +1,16 @@
+error 5 at line 10 
+after ASC
+error 9 at line 30 
+after subscript
+error 53 at line 50 
+in Risky 1 
+error 5 at line 930 
+Risky 1 carried on after RESUME NEXT
+in Risky 2 
+error 5 at line 930 
+error 9 at line 90 
+retry worked, d = 7 
+read: only line
+error 62 at line 330 
+error 6 at line 350 
+done

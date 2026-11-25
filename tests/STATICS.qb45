@@ -1,0 +1,6 @@
+# QB 4.5: a statement that raises an error is abandoned, so RESUME NEXT skips the rest of
+# "total = total + ..." and total keeps its old value. QB64-PE finishes the assignment
+# with a default value for the failed part (total goes up by 2 on k = 1).
+17|k = 1 total = 0 
+18|k = 2 total = 2 
+19|k = 3 total = 4 

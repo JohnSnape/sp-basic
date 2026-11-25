@@ -1,0 +1,3 @@
+# Where QuickBASIC 4.5 and QB64-PE disagree, QB 4.5 wins. Format: LINE|expected text
+# QB 4.5: INTEGER / INTEGER is SINGLE, so PRINT 1 / 3 shows 7 digits. QB64-PE prints 16.
+1| .3333333 

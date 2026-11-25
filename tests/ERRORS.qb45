@@ -1,0 +1,5 @@
+# ERRORS.qb45.out is hand-checked against QuickBASIC 4.5 rules. It differs from QB64-PE:
+# - MID$("abc", 0, 1) is error 5 (Illegal function call) in QB 4.5; QB64-PE returns a value.
+# - INTEGER 32767 + 1 is error 6 (Overflow) in QB 4.5; QB64-PE wraps around.
+# An error inside a SUB runs the module's handler and RESUME NEXT continues inside the SUB.
+# ERL there is 930: the nearest line number above the SUB in the source (not checked on a real QB 4.5).

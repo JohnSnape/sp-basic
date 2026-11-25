@@ -1,0 +1,17 @@
+after FIELD: 10  2  8 
+LOC after PUT: 4 LOF: 80 
+record 2: Bob 45  61000.25 
+record 3: Cy 22  30500 LOC: 3 
+record 4: [     Right]
+LEN(p) = 20 
+person 1: Dee 50  75000.75 
+LOF: 40 
+SEEK: 24 LOF: 23 
+ 1000 -70000  1.5  2.25 hello LOC: 23 
+re-read y&:-70000 
+past end: EOF = 0 
+INPUT$:ABC/DE LOF: 10 
+-12345  123456789  3.25 -1.125 
+ 2  4  4  8 
+renamed file says inner
+done

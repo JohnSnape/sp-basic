@@ -1,0 +1,2 @@
+# DIVZERO.qb45.out is hand-written: QuickBASIC 4.5 traps division by zero as error 11
+# for \, MOD and /. QB64-PE stops with a fatal error instead, so it can't be the oracle here.

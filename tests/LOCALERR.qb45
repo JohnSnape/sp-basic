@@ -1,0 +1,2 @@
+# LOCALERR.qb45.out is hand-written: a handler label inside a SUB is an SP Basic extension
+# (QB 7.1 PDS style). QB 4.5 and QB64-PE reject it.

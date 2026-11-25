@@ -1,0 +1,6 @@
+# The tests compare bytes exactly (CRLF line ends, data files, screenshots): never convert them
+tests/** -text
+*.bin binary
+*.bmp binary
+*.BAS -text
+*.BI -text

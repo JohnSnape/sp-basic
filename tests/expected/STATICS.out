@@ -1,0 +1,20 @@
+OPTION BASE 1: 1  3 
+from the include file 42 
+Tally call 1 sum: 100 
+Tally call 2 sum: 300 
+Tally call 3 sum: 600 
+ 1  2  3 
+note was []
+note was [remembered]
+static array after ERASE: 0  3 
+REDIM: 2  8  0 
+after ERASE:trapped 9 
+UBOUND again: 1 
+trapped 5 
+not reached
+after IF
+trapped 9 
+k = 1 total = 2 
+k = 2 total = 4 
+k = 3 total = 6 
+after CLEAR: a = 0 s$ = []

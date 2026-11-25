@@ -1,0 +1,27 @@
+Control test
+ 11  23  32 
+one
+two or three
+two or three
+other 4 
+five or more
+a to c
+exit do at 3 
+while: 7 
+until: 15 
+wend: 12 
+ 10  7  4  1 
+exit for at 8 
+goto one
+goto two
+goto three
+gosub 600
+Fact(10) = 3628800 
+swap: 2  1 
+count 1 
+count 2 
+count 3 
+Total = 3 
+and/not ok
+nested else-if ok
+ABCDE 5 BCDE

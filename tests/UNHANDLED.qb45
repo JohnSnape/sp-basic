@@ -1,0 +1,2 @@
+# UNHANDLED.qb45.out is hand-written: SP Basic names the source line of an untrapped error.
+# (QB 4.5 says "File not found in module UNHANDLED at address ..."; QB64-PE shows a dialog.)

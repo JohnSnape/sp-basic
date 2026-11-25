@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>SpBasic.Runtime</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 8x8 / 8x16 fonts and default palettes from QB64-PE libqb (MIT) -->
+    <EmbeddedResource Include="Data\*.bin" LogicalName="SpBasic.Runtime.Data.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+module handler: error 53 
+LoadScores goes on after the error
+LoadScores failed = 1 
+Inner raises error 5
+module handler: error 5 
+Inner goes on after RESUME NEXT
+Outer done, failed = 2 
+end
