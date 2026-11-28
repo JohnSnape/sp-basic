@@ -1,0 +1,79 @@
+<Project>
+
+  <!-- the window (default) is a Windows Forms app; BasicConsole makes a plain console app -->
+  <PropertyGroup Condition="'$(BasicConsole)' == 'true'">
+    <TargetFramework Condition="'$(TargetFramework)' == '' and '$(TargetFrameworks)' == ''">net9.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BasicConsole)' != 'true'">
+    <TargetFramework Condition="'$(TargetFramework)' == '' and '$(TargetFrameworks)' == ''">net9.0-windows</TargetFramework>
+    <OutputType Condition="'$(OutputType)' == 'Exe'">WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyName Condition="'$(AssemblyName)' == ''">$(MSBuildProjectName)</AssemblyName>
+  </PropertyGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- ================================================================
+       Compiler and runtime inside this package
+       ================================================================ -->
+  <PropertyGroup>
+    <BasicCompiler Condition="'$(BasicCompiler)' == ''">$(BasicSdkRoot)tools\spbasic.exe</BasicCompiler>
+    <BasicRuntimeDir>$(BasicSdkRoot)sbrt\</BasicRuntimeDir>
+    <BasicGeneratedDir>$(IntermediateOutputPath)basic\</BasicGeneratedDir>
+    <BasicNoChecks Condition="'$(BasicNoChecks)' == ''">false</BasicNoChecks>
+    <BasicConsole Condition="'$(BasicConsole)' == ''">false</BasicConsole>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="SpBasic.Runtime">
+      <HintPath>$(BasicRuntimeDir)SpBasic.Runtime.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="SpBasic.Forms" Condition="'$(BasicConsole)' != 'true'">
+      <HintPath>$(BasicRuntimeDir)SpBasic.Forms.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- show the BASIC sources in Solution Explorer (the .NET SDK lists them as None anyway) -->
+    <None Update="**\*.bas;**\*.bi" />
+  </ItemGroup>
+
+  <UsingTask TaskName="BasicCompile" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)BasicCompile.cs" />
+    </Task>
+  </UsingTask>
+
+  <!-- ================================================================
+       BASIC -> C#  (before the C# compiler runs)
+       ================================================================ -->
+  <Target Name="BasicCompile" BeforeTargets="CoreCompile;GenerateMSBuildEditorConfigFileShouldRun"
+          DependsOnTargets="_BasicCollect">
+    <BasicCompile Sources="@(_BasicSource)" Includes="@(_BasicInclude)" Main="$(BasicMain)"
+                  Compiler="$(BasicCompiler)" OutputDir="$(BasicGeneratedDir)"
+                  ProjectDir="$(MSBuildProjectDirectory)" NoChecks="$(BasicNoChecks)"
+                  Console="$(BasicConsole)" Title="$(AssemblyName)">
+      <Output TaskParameter="Generated" ItemName="_BasicGenerated" />
+      <Output TaskParameter="MainClass" PropertyName="_BasicMainClass" />
+    </BasicCompile>
+    <ItemGroup>
+      <Compile Include="@(_BasicGenerated)" />
+      <FileWrites Include="@(_BasicGenerated)" />
+    </ItemGroup>
+    <PropertyGroup>
+      <StartupObject>$(_BasicMainClass)</StartupObject>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="_BasicCollect">
+    <ItemGroup>
+      <_BasicSource Include="@(None);@(Content)" Condition="'%(Extension)' == '.bas' or '%(Extension)' == '.BAS' or '%(Extension)' == '.Bas'" />
+      <_BasicInclude Include="@(None);@(Content)" Condition="'%(Extension)' == '.bi' or '%(Extension)' == '.BI' or '%(Extension)' == '.Bi'" />
+    </ItemGroup>
+    <Error Condition="'@(_BasicSource)' == ''" Code="SB0003"
+           Text="This project has no BASIC program. Add a .bas file (for example Program.bas) to the project folder." />
+  </Target>
+
+</Project>

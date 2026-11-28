@@ -6,3 +6,5 @@ obj/
 
 # Claude Code working folders
 .claude/
+dist/
+stage/

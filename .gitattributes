@@ -4,3 +4,5 @@ tests/** -text
 *.bmp binary
 *.BAS -text
 *.BI -text
+*.bas -text
+*.bi -text

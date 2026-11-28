@@ -1,0 +1,30 @@
+<!--
+  SpBasic.Sdk: build QuickBASIC 4.5 / QBasic programs as .NET apps.
+
+  A project file can be this small:
+
+    <Project Sdk="SpBasic.Sdk/0.1.0-rc.1" />
+
+  The project's .BAS file is the program (with several, Program.bas, or set BasicMain).
+  .BI files are $INCLUDE files.
+  Options (set in a PropertyGroup):
+    <BasicConsole>true</BasicConsole>    a plain console program (text only) instead of the
+                                         SP Basic window (graphics, colours, sound, INKEY$)
+    <BasicNoChecks>true</BasicNoChecks>  INTEGER/LONG arithmetic wraps instead of stopping with
+                                         Overflow, like QuickBASIC's BC without /D
+    <BasicMain>GAME.BAS</BasicMain>      which .BAS is the program, when there are several
+-->
+<Project>
+  <PropertyGroup>
+    <BasicSdkRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</BasicSdkRoot>
+    <!-- the generated C# is an implementation detail -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- a BASIC project is a program (the .NET SDK would default to a library); Sdk.targets
+         makes it a WinExe for the window -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+</Project>

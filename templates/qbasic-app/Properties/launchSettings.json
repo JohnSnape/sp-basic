@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "QBasicApp1": {
+      "commandName": "Project",
+      "workingDirectory": "$(ProjectDir)"
+    }
+  }
+}

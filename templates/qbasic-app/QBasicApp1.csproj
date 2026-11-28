@@ -1,0 +1,10 @@
+<Project Sdk="SpBasic.Sdk/0.1.0-rc.1">
+
+  <!-- Program.bas is the program; .BI files next to it are $INCLUDE files. Options:
+       <PropertyGroup>
+         <BasicConsole>true</BasicConsole>    a plain console program (text only) instead of the window
+         <BasicNoChecks>true</BasicNoChecks>  INTEGER/LONG overflow wraps around (QuickBASIC's BC without /D)
+         <BasicMain>GAME.BAS</BasicMain>      which .BAS is the program, if there are several
+       </PropertyGroup> -->
+
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Packs the project template into one NuGet template package (tools\package-templates.ps1). -->
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <PackageId>SpBasic.Templates</PackageId>
+    <Version>0.1.0-rc.1</Version>
+    <Title>SP Basic project templates</Title>
+    <Authors>SP Basic</Authors>
+    <Description>Project templates for SP Basic: QuickBASIC 4.5 / QBasic programs built for .NET.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>QBasic;QuickBASIC;BASIC;templates</PackageTags>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="qbasic-app\**\*" Exclude="qbasic-app\**\bin\**;qbasic-app\**\obj\**" />
+  </ItemGroup>
+</Project>

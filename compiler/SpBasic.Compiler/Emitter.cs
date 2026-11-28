@@ -728,17 +728,81 @@ namespace SpBasic.Compiler
             string.Concat(m.Cases.Select(c => "                case " + c.Id + ": goto " + c.Target + ";\n")) +
             "            }\n";
 
-        string LineDirective(int line)
+        readonly Dictionary<string, string[]> sourceLines = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>#line for a statement on this source line. The C# 10 span form makes the
+        /// debugger highlight the BASIC line's code (first to last character, without a trailing
+        /// ' comment), not the C# statement's columns laid over the BASIC line. codeColumn is the
+        /// column where the C# code starts on the next line.</summary>
+        string LineDirective(int line, int codeColumn = 9)
         {
             var (file, ln) = line >= 1 && line <= prog.Origins.Count ? prog.Origins[line - 1] : (path, line);
-            return "#line " + ln + " \"" + file.Replace("\\", "\\\\") + "\"\n";
+            string esc = file.Replace("\\", "\\\\");
+            if (!sourceLines.TryGetValue(file, out var lines))
+            {
+                try { lines = System.IO.File.ReadAllText(file, Encoding.Latin1).Replace("\r", "").Split('\n'); }
+                catch (Exception) { lines = Array.Empty<string>(); }
+                sourceLines[file] = lines;
+            }
+            if (ln >= 1 && ln <= lines.Length)
+            {
+                string t = lines[ln - 1];
+                int start = 0, end = t.Length - 1;
+                bool q = false;
+                for (int i = 0; i <= end; i++)
+                {
+                    if (t[i] == '"') q = !q;
+                    else if (t[i] == '\'' && !q) { end = i - 1; break; }
+                }
+                while (start <= end && char.IsWhiteSpace(t[start])) start++;
+                while (end >= start && char.IsWhiteSpace(t[end])) end--;
+                if (start <= end)
+                    return "#line (" + ln + ", " + (start + 1) + ") - (" + ln + ", " + (end + 2) + ") " + codeColumn + " \"" + esc + "\"\n";
+            }
+            return "#line " + ln + " \"" + esc + "\"\n";
         }
 
         void Line(int line, string code)
         {
+            // a block's opening brace is a stepping point of its own: keep it out of the BASIC line
+            if (code.StartsWith("{ "))
+            {
+                m.Body.Append("#line hidden\n        {\n");
+                code = code.Substring(2);
+            }
             m.Body.Append(LineDirective(line));
-            m.Body.Append("        " + code + "\n");
+            // one BASIC statement can become several C# statements (PRINT is a block with a call
+            // per item, FOR sets three variables): only the first is a stepping point, so one F10
+            // in the debugger is one BASIC statement
+            int cut = FirstStatementEnd(code);
+            if (cut > 0 && cut < code.Length - 1 && code.Substring(cut + 1).Trim().Length > 0)
+            {
+                m.Body.Append("        " + code.Substring(0, cut + 1) + "\n");
+                m.Body.Append("#line hidden\n");
+                m.Body.Append("        " + code.Substring(cut + 1).TrimStart() + "\n");
+            }
+            else m.Body.Append("        " + code + "\n");
             FlushResume();
+        }
+
+        /// <summary>Index of the ';' ending the first C# statement (outside parentheses, inside
+        /// braces or not), or -1.</summary>
+        static int FirstStatementEnd(string code)
+        {
+            int depth = 0;
+            for (int i = 0; i < code.Length; i++)
+            {
+                char c = code[i];
+                if (c == '"' || c == '\'')
+                {
+                    for (i++; i < code.Length && code[i] != c; i++) if (code[i] == '\\') i++;
+                    continue;
+                }
+                if (c == '(' || c == '[') depth++;
+                else if (c == ')' || c == ']') depth--;
+                else if (c == ';' && depth == 0) return i;
+            }
+            return -1;
         }
 
         void Hidden(string code)

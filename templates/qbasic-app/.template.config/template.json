@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "SP Basic",
+  "classifications": [ "BASIC", "QBasic", "Windows" ],
+  "identity": "SpBasic.App",
+  "name": "QBasic App",
+  "description": "A QuickBASIC 4.5 / QBasic program built as a .NET app. Runs in a QBasic-style window (graphics, colours, sound); step through the BASIC source in the debugger.",
+  "shortName": "qbasic",
+  "sourceName": "QBasicApp1",
+  "preferNameDirectory": true,
+  "tags": { "language": "BASIC", "type": "project" },
+  "primaryOutputs": [ { "path": "QBasicApp1.csproj" }, { "path": "Program.bas" } ],
+  "postActions": []
+}

@@ -1,0 +1,61 @@
+SP Basic 0.1.0 release candidate 1
+==================================
+
+QuickBASIC 4.5 / QBasic for .NET: build and run your .BAS programs with the .NET SDK, in a
+QBasic-style window (graphics, colours, sound, INKEY$), and debug them in Visual Studio 2022 or
+2026, stepping through the BASIC source.
+
+This is a release candidate. Please try your own programs on it and report anything that
+doesn't compile, behaves differently from QuickBASIC or QBasic, or crashes:
+    https://github.com/JohnSnape/sp-basic/issues
+
+
+NEEDS
+
+  - Windows 10 or 11
+  - the .NET 9 SDK (https://dot.net). A newer SDK works too if the .NET 9 runtime is installed.
+  - optional: Visual Studio 2022 (17.x) or 2026 (18.x), for the editor colours and debugging.
+
+
+INSTALL
+
+  Unzip this folder anywhere, close Visual Studio, then in PowerShell:
+
+      powershell -ExecutionPolicy Bypass -File install.ps1
+
+  It puts the compiler package in %LOCALAPPDATA%\SP Basic\feed, installs the project template,
+  and starts Visual Studio's extension installer for the editor (which asks before it installs
+  anything). Skip the editor with:  install.ps1 -NoEditor
+
+
+FIRST PROGRAM
+
+  From the command line:
+
+      dotnet new qbasic -o Hello
+      cd Hello
+      dotnet run
+
+  In Visual Studio: File > New > Project > "QBasic App". Press F5 to run; click in the margin
+  of the .bas file to set a breakpoint.
+
+  To run an old program, make a project and replace Program.bas with it (or put it next to
+  Program.bas and delete Program.bas). Data files go in the project folder: the program runs
+  there. Options for the project file, inside a <PropertyGroup>:
+
+      <BasicConsole>true</BasicConsole>    a plain console program (text only) instead of the
+                                           SP Basic window
+      <BasicNoChecks>true</BasicNoChecks>  INTEGER/LONG overflow wraps around, like programs
+                                           compiled with QuickBASIC's BC (without /D)
+      <BasicMain>GAME.BAS</BasicMain>      which .BAS is the program, if there are several
+
+
+UNINSTALL
+
+      dotnet new uninstall SpBasic.Templates
+  then remove %LOCALAPPDATA%\SP Basic, and "SP Basic Editor" in Visual Studio's
+  Extensions > Manage Extensions.
+
+
+Licence: MIT (LICENSE). Parts of the runtime are ported from QB64-PE's libqb (MIT); see
+THIRD-PARTY-NOTICES.md.
